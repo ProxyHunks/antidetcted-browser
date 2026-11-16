@@ -14,7 +14,7 @@
     "start": "vite build && electron .",
     "build:web": "vite build",
     "test": "node scripts/test-logic.js",
-    "dist": "vite build && electron-builder --win nsis portable --x64",
+    "dist": "vite build && electron-builder --win nsis portable --x64 --publish never",
     "dist:dir": "vite build && electron-builder --win dir --x64"
   },
   "dependencies": {
