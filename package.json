@@ -1,0 +1,76 @@
+{
+  "name": "antidetect-browser",
+  "productName": "Recaptcha Solver Antidetect Browser",
+  "version": "0.1.0",
+  "description": "Desktop manager for AliasMode browser profiles, built on the AliasMode Local API.",
+  "author": "Edward",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k -n web,app \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV=1 electron .\"",
+    "dev:web": "concurrently -k -n bridge,web \"node scripts/dev-bridge.js\" \"vite\"",
+    "mock": "node scripts/mock-aliasmode.js",
+    "start": "vite build && electron .",
+    "build:web": "vite build",
+    "test": "node scripts/test-logic.js",
+    "dist": "vite build && electron-builder --win nsis portable --x64",
+    "dist:dir": "vite build && electron-builder --win dir --x64"
+  },
+  "dependencies": {
+    "proxy-chain": "^2.5.9"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.4.19",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.edward.antidetectbrowser",
+    "productName": "Recaptcha Solver Antidetect Browser",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "artifactName": "AntidetectBrowser-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "AntidetectBrowser-Portable-${version}.${ext}"
+    }
+  }
+}
